@@ -121,7 +121,21 @@ acpctl apply -f examples/base/agents --project tenant-b
 acpctl apply -f examples/overlays/tenant-b --project tenant-b
 ```
 
-The `--project` flag (or `acpctl project <name>` beforehand) tells the CLI which project to scope Agents, Providers, and Gateways to.
+The `--project` flag (or `acpctl config set project <name>` beforehand) tells the CLI which project to scope Agents, Providers, and Gateways to.
+
+### Running an Agent
+
+Once the resources are applied, start a session to run an agent:
+
+```bash
+acpctl start hello-world --project tenant-a --prompt "Say hello"
+```
+
+Monitor the session:
+
+```bash
+acpctl session list
+```
 
 ### What Gets Applied
 
